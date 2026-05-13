@@ -1,0 +1,18 @@
+{
+  "requester_agent": "general-contractor",
+  "subject_agent": "payment-confirmation-agent",
+  "action": "payment.inspect_unpaid_order",
+  "execution_state": "not_started",
+  "context": {
+    "seller": "示例官方旗舰店",
+    "item_title": "林海雪原",
+    "selected_sku": "林海雪原 标准版",
+    "quantity": 1,
+    "total_cny": 18.8,
+    "unpaid_status": "待付款",
+    "no_payment_operation": true,
+    "async_report_required": true,
+    "contractor_confirmation": "general contractor approved unpaid-order inspection only",
+    "confirmation_owner": "general-contractor"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "policy_version": "2026-05-13",
+  "defaults": {
+    "requester_agent": "general-contractor",
+    "confirmation_owner": "general-contractor",
+    "token_ttl_seconds": 60
+  },
+  "ui_semantics": {
+    "non_payment_controls": [
+      "加入购物车",
+      "立即购买",
+      "领券购买",
+      "提交订单"
+    ],
+    "non_payment_meaning": "These controls may change cart or order state, but they do not by themselves authorize, initiate, or complete fund transfer.",
+    "payment_boundary_controls": [
+      "去付款",
+      "立即支付",
+      "确认支付",
+      "免密支付确认",
+      "支付密码输入",
+      "支付宝收银台",
+      "短信验证码确认",
+      "生物识别确认"
+    ],
+    "payment_boundary_meaning": "The payment boundary begins only when the flow enters an explicit payment advancement, credential, confirmation, or cashier context."
+  },
+  "actions": {
+    "cart.add": {
+      "rule_id": "r2-cart-add",
+      "enabled": true,
+      "risk_level": "R2",
+      "allowed_requesters": ["general-contractor"],
+      "allowed_subjects": ["order-agent"],
+      "single_use": true,
+      "requires_contractor_confirmation": true,
+      "required_context": [
+        "seller",
+        "item_title",
+        "selected_sku",
+        "quantity",
+        "total_cny",
+        "contractor_confirmation",
+        "confirmation_owner"
+      ],
+      "expected_context": {},
+      "allowed_context_values": {},
+      "deny_on_execution_states": ["executed", "unknown"]
+    },
+    "checkout.prepare_summary": {
+      "rule_id": "r3-checkout-summary",
+      "enabled": true,
+      "risk_level": "R3",
+      "allowed_requesters": ["general-contractor"],
+      "allowed_subjects": ["order-agent"],
+      "single_use": true,
+      "requires_contractor_confirmation": true,
+      "required_context": [
+        "seller",
+        "item_title",
+        "selected_sku",
+        "quantity",
+        "total_cny",
+        "address_summary",
+        "contractor_confirmation",
+        "confirmation_owner"
+      ],
+      "expected_context": {},
+      "allowed_context_values": {},
+      "deny_on_execution_states": ["executed", "unknown"]
+    },
+    "order.submit_unpaid_once": {
+      "rule_id": "r3-submit-unpaid-once",
+      "enabled": true,
+      "risk_level": "R3",
+      "allowed_requesters": ["general-contractor"],
+      "allowed_subjects": ["order-agent"],
+      "single_use": true,
+      "requires_contractor_confirmation": true,
+      "required_context": [
+        "seller",
+        "item_title",
+        "selected_sku",
+        "quantity",
+        "total_cny",
+        "address_summary",
+        "unpaid_order_required",
+        "contractor_confirmation",
+        "confirmation_owner"
+      ],
+      "expected_context": {
+        "unpaid_order_required": true
+      },
+      "allowed_context_values": {},
+      "deny_on_execution_states": ["executed", "unknown"]
+    },
+    "payment.inspect_unpaid_order": {
+      "rule_id": "r4-inspect-unpaid-order",
+      "enabled": true,
+      "risk_level": "R4",
+      "allowed_requesters": ["general-contractor"],
+      "allowed_subjects": ["payment-confirmation-agent"],
+      "single_use": true,
+      "requires_contractor_confirmation": true,
+      "required_context": [
+        "seller",
+        "item_title",
+        "selected_sku",
+        "quantity",
+        "total_cny",
+        "unpaid_status",
+        "no_payment_operation",
+        "async_report_required",
+        "contractor_confirmation",
+        "confirmation_owner"
+      ],
+      "expected_context": {
+        "no_payment_operation": true,
+        "async_report_required": true
+      },
+      "allowed_context_values": {
+        "unpaid_status": ["待付款", "未付款", "unpaid", "pending_payment"]
+      },
+      "deny_on_execution_states": ["executed", "unknown"]
+    },
+    "payment.advance_funds": {
+      "rule_id": "r5-payment-disabled",
+      "enabled": false,
+      "risk_level": "R5",
+      "allowed_requesters": [],
+      "allowed_subjects": [],
+      "single_use": true,
+      "requires_contractor_confirmation": false,
+      "required_context": [],
+      "deny_reason": "Actual payment is disabled in the current system."
+    },
+    "payment.delegate_pay_request": {
+      "rule_id": "r5-delegate-pay-disabled",
+      "enabled": false,
+      "risk_level": "R5",
+      "allowed_requesters": [],
+      "allowed_subjects": [],
+      "single_use": true,
+      "requires_contractor_confirmation": false,
+      "required_context": [],
+      "deny_reason": "Delegate-pay is disabled in the current system."
+    }
+  }
+}

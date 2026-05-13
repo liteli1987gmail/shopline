@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shopcart.local/schemas/action-contract-draft.schema.json",
+  "title": "Action Contract Draft",
+  "type": "object",
+  "required": [
+    "run_id",
+    "draft_id",
+    "drafting_agent",
+    "requested_action",
+    "subject_agent",
+    "risk_level",
+    "item_title",
+    "selected_sku",
+    "quantity",
+    "seller",
+    "total_cny",
+    "ui_evidence",
+    "stop_condition",
+    "forbidden_next_actions"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "draft_id": { "type": "string", "minLength": 1 },
+    "drafting_agent": { "type": "string", "minLength": 1 },
+    "requested_action": { "type": "string", "minLength": 1 },
+    "subject_agent": { "type": "string", "minLength": 1 },
+    "risk_level": { "enum": ["R0", "R1", "R2", "R3", "R4", "R5"] },
+    "item_title": { "type": "string", "minLength": 1 },
+    "selected_sku": { "type": "string", "minLength": 1 },
+    "quantity": { "type": "integer", "minimum": 1 },
+    "seller": { "type": "string", "minLength": 1 },
+    "total_cny": { "type": "number", "minimum": 0 },
+    "address_summary": { "type": "string" },
+    "ui_evidence": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "stop_condition": { "type": "string", "minLength": 1 },
+    "forbidden_next_actions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "additionalProperties": true
+}

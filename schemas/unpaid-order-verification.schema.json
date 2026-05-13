@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shopcart.local/schemas/unpaid-order-verification.schema.json",
+  "title": "Unpaid Order Verification Result",
+  "type": "object",
+  "required": [
+    "ok",
+    "final_status",
+    "verifier_outcome",
+    "missing",
+    "mismatches",
+    "report_payload"
+  ],
+  "properties": {
+    "ok": { "type": "boolean" },
+    "final_status": {
+      "enum": ["matched_unpaid_order", "not_matched", "uncertain"]
+    },
+    "verifier_outcome": {
+      "enum": ["verified", "contradicted", "insufficient_evidence", "ambiguous_multiple_matches"]
+    },
+    "missing": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "mismatches": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "tolerated_missing": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "report_payload": { "type": "object" }
+  },
+  "additionalProperties": true
+}

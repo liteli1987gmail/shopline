@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shopcart.local/schemas/session-manifest.schema.json",
+  "title": "Session Manifest",
+  "type": "object",
+  "required": [
+    "run_id",
+    "execution_mode",
+    "emulation_disclosure",
+    "permission_token_holder",
+    "ui_control_policy",
+    "agents",
+    "ui_control_handoffs"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "execution_mode": { "enum": ["role_emulation", "spawned_agents"] },
+    "emulation_disclosure": { "type": "boolean" },
+    "permission_token_holder": { "type": "string", "minLength": 1 },
+    "ui_control_policy": { "enum": ["single_active_controller"] },
+    "agents": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "agent",
+          "role",
+          "session_id",
+          "spawned",
+          "permission_token_holder",
+          "taobao_ui_control"
+        ],
+        "properties": {
+          "agent": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "minLength": 1 },
+          "session_id": { "type": "string", "minLength": 1 },
+          "spawned": { "type": "boolean" },
+          "permission_token_holder": { "type": "boolean" },
+          "taobao_ui_control": { "enum": ["none", "handoff_only"] }
+        }
+      }
+    },
+    "ui_control_handoffs": {
+      "type": "array",
+      "minItems": 1
+    }
+  },
+  "additionalProperties": true
+}

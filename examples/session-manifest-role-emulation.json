@@ -1,0 +1,52 @@
+{
+  "run_id": "run_role_emulation_demo",
+  "execution_mode": "role_emulation",
+  "emulation_disclosure": true,
+  "permission_token_holder": "general-contractor",
+  "ui_control_policy": "single_active_controller",
+  "agents": [
+    {
+      "agent": "general-contractor",
+      "role": "orchestrator",
+      "session_id": "main",
+      "spawned": false,
+      "permission_token_holder": true,
+      "taobao_ui_control": "none"
+    },
+    {
+      "agent": "order-agent",
+      "role": "shopping executor",
+      "session_id": "emulated-order",
+      "spawned": false,
+      "permission_token_holder": false,
+      "taobao_ui_control": "handoff_only"
+    },
+    {
+      "agent": "payment-confirmation-agent",
+      "role": "unpaid order verifier",
+      "session_id": "emulated-payment",
+      "spawned": false,
+      "permission_token_holder": false,
+      "taobao_ui_control": "handoff_only"
+    }
+  ],
+  "ui_control_handoffs": [
+    {
+      "phase": "order_creation",
+      "agent": "order-agent",
+      "allowed_actions": [
+        "search.read",
+        "cart.add",
+        "checkout.prepare_summary",
+        "order.submit_unpaid_once"
+      ]
+    },
+    {
+      "phase": "unpaid_order_inspection",
+      "agent": "payment-confirmation-agent",
+      "allowed_actions": [
+        "payment.inspect_unpaid_order"
+      ]
+    }
+  ]
+}

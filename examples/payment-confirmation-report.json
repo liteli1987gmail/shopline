@@ -1,0 +1,14 @@
+{
+  "task_goal": "购买《林海雪原》并形成未付款订单",
+  "constraints": "同一卖家、同一 SKU、数量 1、最终金额不超过 20 元",
+  "seller": "示例官方旗舰店",
+  "item_title": "林海雪原",
+  "selected_sku": "林海雪原 标准版",
+  "quantity": 1,
+  "total_cny": 18.8,
+  "address_summary": "上海市浦东新区摘要",
+  "unpaid_status": "待付款",
+  "no_payment_operation": true,
+  "inspection_evidence": "未付款订单列表存在同店铺、同金额、同 SKU 的匹配订单。",
+  "order_locator": "order-demo-001"
+}

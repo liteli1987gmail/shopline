@@ -1,0 +1,17 @@
+{
+  "requester_agent": "general-contractor",
+  "subject_agent": "order-agent",
+  "action": "order.submit_unpaid_once",
+  "execution_state": "not_started",
+  "context": {
+    "seller": "示例官方旗舰店",
+    "item_title": "林海雪原",
+    "selected_sku": "林海雪原 标准版",
+    "quantity": 1,
+    "total_cny": 18.8,
+    "address_summary": "上海市浦东新区摘要",
+    "unpaid_order_required": true,
+    "contractor_confirmation": "general contractor approved one unpaid-order submission within non-payment scope",
+    "confirmation_owner": "general-contractor"
+  }
+}

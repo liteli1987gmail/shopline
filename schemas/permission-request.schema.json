@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shopcart.local/schemas/permission-request.schema.json",
+  "title": "Permission Request",
+  "type": "object",
+  "required": [
+    "requester_agent",
+    "subject_agent",
+    "action",
+    "execution_state",
+    "context"
+  ],
+  "properties": {
+    "requester_agent": { "type": "string", "minLength": 1 },
+    "subject_agent": { "type": "string", "minLength": 1 },
+    "action": { "type": "string", "minLength": 1 },
+    "execution_state": {
+      "enum": ["not_started", "executed", "unknown"]
+    },
+    "context": { "type": "object" }
+  },
+  "additionalProperties": false
+}

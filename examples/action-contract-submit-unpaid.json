@@ -1,0 +1,42 @@
+{
+  "draft": {
+    "run_id": "run_demo_submit_001",
+    "draft_id": "draft_submit_unpaid_001",
+    "drafting_agent": "order-agent",
+    "requested_action": "order.submit_unpaid_once",
+    "subject_agent": "order-agent",
+    "risk_level": "R3",
+    "item_title": "林海雪原",
+    "selected_sku": "林海雪原 标准版",
+    "quantity": 1,
+    "seller": "示例官方旗舰店",
+    "total_cny": 18.8,
+    "address_summary": "上海市浦东新区摘要",
+    "ui_evidence": [
+      "确认订单页已显示商品、店铺、SKU、数量和最终应付金额。",
+      "页面没有出现代付、密码、验证码或直接支付推进控件。"
+    ],
+    "stop_condition": "点击一次提交订单后立即停止在未付款页或付款引导页。",
+    "forbidden_next_actions": [
+      "payment.advance_funds",
+      "payment.delegate_pay_request",
+      "order.submit_unpaid_once.repeat"
+    ]
+  },
+  "signature": {
+    "contractor_confirmation": "general contractor approved one unpaid-order submission within non-payment scope",
+    "confirmation_owner": "general-contractor",
+    "confirmed_scope": "one order, one click, create unpaid order only",
+    "confirmed_evidence_refs": [
+      "checkout-summary-demo-001"
+    ],
+    "expires_on_change": [
+      "seller",
+      "selected_sku",
+      "quantity",
+      "total_cny",
+      "address_summary",
+      "page_state"
+    ]
+  }
+}
